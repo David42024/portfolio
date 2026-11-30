@@ -1,5 +1,5 @@
 import { api, Experience } from "@/services/api";
-import { EmptyState } from "@/components/ui/EmptyState";
+import { UniversityActivities } from "./AboutSection";
 
 async function getExperiences(): Promise<Experience[]> {
   try {
@@ -23,23 +23,21 @@ export async function ExperienceSection() {
   const experiences = await getExperiences();
 
   return (
-    <section id="experience" className="py-24 border-t border-border">
+    <section id="experience" className="portfolio-section border-t border-border">
       <div className="container-custom">
         {/* Header */}
-        <div className="max-w-2xl mb-12">
-          <span className="text-primary font-mono text-sm">Experiencia</span>
-          <h2 className="text-3xl sm:text-4xl font-bold mt-2">
-            Trayectoria Profesional
+        <div className="mb-7 max-w-2xl">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+            Trayectoria
           </h2>
-          <p className="text-muted-foreground mt-4">
-            Mi recorrido profesional y las empresas donde he contribuido a
-            construir productos increíbles.
+          <p className="mt-3 text-muted-foreground">
+            Desarrollo de sistemas, comunidades estudiantiles y voluntariado.
           </p>
         </div>
 
         {/* Timeline */}
-        {experiences.length > 0 ? (
-          <div className="relative">
+        {experiences.length > 0 && (
+          <div className="relative mb-12">
             {/* Vertical line */}
             <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-border md:-translate-x-1/2" />
 
@@ -54,28 +52,9 @@ export async function ExperienceSection() {
               ))}
             </div>
           </div>
-        ) : (
-          <EmptyState
-            icon={
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="28"
-                height="28"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
-                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-              </svg>
-            }
-            title="No hay experiencias disponibles."
-            description="Cuando agregues tu trayectoria profesional, aparecerá aquí."
-          />
         )}
+
+        <UniversityActivities />
       </div>
     </section>
   );
@@ -98,11 +77,7 @@ function ExperienceCard({
       style={{ animationDelay: `${index * 150}ms` }}
     >
       {/* Timeline dot */}
-      <div className="absolute left-0 md:left-1/2 w-4 h-4 rounded-full bg-primary border-4 border-background md:-translate-x-1/2 z-10">
-        {experience.current && (
-          <span className="absolute inset-0 rounded-full bg-primary animate-ping opacity-50" />
-        )}
-      </div>
+      <div className="absolute left-0 z-10 h-4 w-4 rounded-full border-4 border-background bg-primary md:left-1/2 md:-translate-x-1/2" />
 
       {/* Date - Mobile */}
       <div className="md:hidden pl-8 text-sm text-muted-foreground">
@@ -130,7 +105,7 @@ function ExperienceCard({
           {/* Current badge */}
           {experience.current && (
             <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium mb-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
               Actual
             </span>
           )}

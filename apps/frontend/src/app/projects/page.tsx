@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Metadata } from "next";
-import { api, Project } from "@/services/api";
+import { getPortfolioProjects } from "@/services/portfolio";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { EmptyState } from "@/components/ui/EmptyState";
 
@@ -10,18 +10,8 @@ export const metadata: Metadata = {
     "Todos los proyectos de David Lucano: APIs, aplicaciones full-stack y arquitecturas escalables.",
 };
 
-async function getAllProjects(): Promise<Project[]> {
-  try {
-    const response = await api.getProjects();
-    return response.data;
-  } catch (error) {
-    console.error("Error fetching projects:", error);
-    return [];
-  }
-}
-
 export default async function ProjectsPage() {
-  const projects = await getAllProjects();
+  const projects = await getPortfolioProjects();
 
   return (
     <section className="min-h-screen py-24">
@@ -64,8 +54,8 @@ export default async function ProjectsPage() {
         {/* Grid */}
         {projects.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {projects.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} />
+            {projects.map((project) => (
+              <ProjectCard key={project.id} project={project} />
             ))}
           </div>
         ) : (

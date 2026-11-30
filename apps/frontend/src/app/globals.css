@@ -5,58 +5,58 @@
 
 :root {
   /* Colores base - Light Theme */
-  --background: 0 0% 98%;
-  --foreground: 0 0% 8%;
+  --background: 216 36% 97%;
+  --foreground: 220 28% 15%;
 
   --card: 0 0% 100%;
-  --card-foreground: 0 0% 8%;
+  --card-foreground: var(--foreground);
 
-  --primary: 160 84% 39%;
-  --primary-foreground: 0 0% 100%;
+  --primary: 216 65% 40%;
+  --primary-foreground: 216 36% 99%;
 
   --secondary: 0 0% 92%;
   --secondary-foreground: 0 0% 20%;
 
-  --muted: 0 0% 96%;
-  --muted-foreground: 0 0% 45%;
+  --muted: 216 29% 92%;
+  --muted-foreground: 218 16% 38%;
 
-  --accent: 160 84% 39%;
+  --accent: var(--primary);
   --accent-foreground: 0 0% 100%;
 
-  --border: 0 0% 90%;
-  --ring: 160 84% 39%;
+  --border: 216 23% 84%;
+  --ring: var(--primary);
 
   /* Efectos */
   --shadow-color: 0 0% 0%;
-  --glow-color: 160 84% 39%;
+  --glow-color: var(--primary);
 }
 
 .dark {
   /* Colores base - Dark Theme */
-  --background: 0 0% 4%;
-  --foreground: 0 0% 95%;
+  --background: 220 28% 9%;
+  --foreground: 215 30% 94%;
 
-  --card: 0 0% 7%;
-  --card-foreground: 0 0% 95%;
+  --card: 220 25% 13%;
+  --card-foreground: var(--foreground);
 
-  --primary: 160 84% 45%;
-  --primary-foreground: 0 0% 5%;
+  --primary: 213 88% 68%;
+  --primary-foreground: 222 45% 12%;
 
   --secondary: 0 0% 12%;
   --secondary-foreground: 0 0% 85%;
 
-  --muted: 0 0% 15%;
-  --muted-foreground: 0 0% 55%;
+  --muted: 220 23% 19%;
+  --muted-foreground: 216 17% 70%;
 
-  --accent: 160 84% 45%;
+  --accent: var(--primary);
   --accent-foreground: 0 0% 5%;
 
-  --border: 0 0% 15%;
-  --ring: 160 84% 45%;
+  --border: 219 20% 25%;
+  --ring: var(--primary);
 
   /* Efectos */
   --shadow-color: 0 0% 0%;
-  --glow-color: 160 84% 45%;
+  --glow-color: var(--primary);
 }
 
 /* ================================
@@ -75,6 +75,25 @@ body {
 
 html {
   scroll-behavior: smooth;
+}
+
+.portfolio-section {
+  @apply scroll-mt-16 py-14 sm:py-20;
+}
+
+.hero-grid {
+  background-image: linear-gradient(30deg, hsl(var(--primary) / 0.13) 1px, transparent 1px),
+    linear-gradient(150deg, hsl(var(--primary) / 0.13) 1px, transparent 1px);
+  background-size: 36px 26px;
+  mask-image: radial-gradient(ellipse at center, black 15%, transparent 74%);
+}
+
+.brand-mark {
+  transform: skewX(-12deg);
+}
+
+.brand-mark > span {
+  transform: skewX(12deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -127,7 +146,7 @@ html {
   background: linear-gradient(
     135deg,
     hsl(var(--primary)) 0%,
-    hsl(160 70% 60%) 50%,
+    hsl(var(--primary) / 0.75) 50%,
     hsl(var(--primary)) 100%
   );
   -webkit-background-clip: text;
@@ -277,18 +296,14 @@ html {
   box-shadow: 0 0 30px hsl(var(--glow-color) / 0.15);
 }
 
-.glow-hover:hover {
-  box-shadow: 0 0 40px hsl(var(--glow-color) / 0.25);
-}
-
 /* Card hover effect */
 .card-hover {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px hsl(var(--shadow-color) / 0.1);
+  transform: translateY(-2px);
+  border-color: hsl(var(--primary) / 0.5);
 }
 
 /* ================================
@@ -299,18 +314,18 @@ html {
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding-inline: 1.5rem;
 }
 
 @media (min-width: 768px) {
   .container-custom {
-    padding: 0 2rem;
+    padding-inline: 2rem;
   }
 }
 
 @media (min-width: 1024px) {
   .container-custom {
-    padding: 0 3rem;
+    padding-inline: 3rem;
   }
 }
 

@@ -1,46 +1,30 @@
-import { api, Certificate } from "@/services/api";
+import { getPortfolioCertificates, type PortfolioCertificate } from "@/services/portfolio";
 import Image from "next/image";
 import { EmptyState } from "@/components/ui/EmptyState";
 
-async function getCertificates(): Promise<Certificate[]> {
-  try {
-    const response = await api.getCertificates();
-    return response.data;
-  } catch (error) {
-    console.error("Error fetching certificates:", error);
-    return [];
-  }
-}
-
 function formatDate(dateString: string): string {
   const date = new Date(dateString);
-  return date.toLocaleDateString("es-ES", {
+  return date.toLocaleDateString("es-PE", {
     month: "long",
     year: "numeric",
+    timeZone: "UTC",
   });
 }
 
 export async function CertificatesSection() {
-  const certificates = await getCertificates();
+  const certificates = await getPortfolioCertificates();
 
   return (
     <section
       id="certificates"
-      className="py-24 border-t border-border bg-card/30"
+      className="portfolio-section border-t border-border bg-card/40"
     >
       <div className="container-custom">
         {/* Header */}
-        <div className="max-w-2xl mb-12">
-          <span className="text-primary font-mono text-sm">
-            Certificaciones
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-bold mt-2">
-            Certificados y Logros
+        <div className="mb-7 max-w-2xl">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+            Certificados y logros
           </h2>
-          <p className="text-muted-foreground mt-4">
-            Certificaciones que validan mis conocimientos y compromiso con el
-            aprendizaje continuo.
-          </p>
         </div>
 
         {/* Certificates Grid */}
@@ -85,7 +69,7 @@ function CertificateCard({
   certificate,
   index,
 }: {
-  certificate: Certificate;
+  certificate: PortfolioCertificate;
   index: number;
 }) {
   return (
@@ -133,9 +117,16 @@ function CertificateCard({
 
       <p className="text-muted-foreground mt-1">{certificate.issuer}</p>
 
-      <p className="text-sm text-muted-foreground mt-2">
-        {formatDate(certificate.issueDate)}
-      </p>
+      {certificate.issueDate && (
+        <p className="text-sm text-muted-foreground mt-2">
+          <time dateTime={certificate.issueDate}>{formatDate(certificate.issueDate)}</time>
+        </p>
+      )}
+      {certificate.credentialId && (
+        <p className="text-sm text-muted-foreground mt-2">
+          ID de credencial <span className="font-mono break-all">{certificate.credentialId}</span>
+        </p>
+      )}
 
       {/* Skills */}
       {certificate.skills.length > 0 && (
@@ -159,7 +150,7 @@ function CertificateCard({
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 mt-4 text-sm text-primary hover:underline"
         >
-          Ver credencial
+          {certificate.referenceLabel ?? "Ver credencial"}
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="14"

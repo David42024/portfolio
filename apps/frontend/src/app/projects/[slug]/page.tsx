@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { api, Project } from "@/services/api";
+import { getPortfolioProject, getPortfolioProjects } from "@/services/portfolio";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { deviconUrl } from "@/helpers/devicon";
 
@@ -14,7 +14,7 @@ export async function generateMetadata({
   params,
 }: ProjectDetailPageProps): Promise<Metadata> {
   const { slug } = params;
-  const project = await fetchProject(slug);
+  const project = await getPortfolioProject(slug);
   if (!project) return { title: "Proyecto no encontrado" };
   return {
     title: project.title,
@@ -22,34 +22,14 @@ export async function generateMetadata({
   };
 }
 
-async function fetchProject(slug: string): Promise<Project | null> {
-  try {
-    const response = await api.getProjectBySlug(slug);
-    return response.data;
-  } catch (error) {
-    console.error(`Error fetching project ${slug}:`, error);
-    return null;
-  }
-}
-
-async function fetchOtherProjects(currentId: string): Promise<Project[]> {
-  try {
-    const response = await api.getProjects();
-    return response.data.filter((p) => p.id !== currentId).slice(0, 3);
-  } catch (error) {
-    console.error("Error fetching other projects:", error);
-    return [];
-  }
-}
-
 export default async function ProjectDetailPage({
   params,
 }: ProjectDetailPageProps) {
   const { slug } = params;
-  const project = await fetchProject(slug);
+  const project = await getPortfolioProject(slug);
   if (!project) notFound();
 
-  const otherProjects = await fetchOtherProjects(project.id);
+  const otherProjects = (await getPortfolioProjects()).filter((p) => p.slug !== slug).slice(0, 3);
 
   return (
     <section className="min-h-screen py-24">
@@ -86,21 +66,27 @@ export default async function ProjectDetailPage({
           <h1 className="text-3xl sm:text-5xl font-bold mt-2">
             {project.title}
           </h1>
+          {project.summary && <p className="mt-3 text-lg text-muted-foreground">{project.summary}</p>}
         </div>
 
         {/* Image */}
         {project.imageUrl && (
-          <div className="relative aspect-video rounded-xl overflow-hidden border border-border bg-muted mb-10">
-            <Image
-              src={project.imageUrl}
-              alt={project.title}
-              fill
-              unoptimized
-              sizes="(min-width: 1024px) 896px, 100vw"
-              className="object-cover"
-              priority
-            />
-          </div>
+          <figure className="mb-10">
+            <div className="relative aspect-video overflow-hidden rounded-xl border border-border bg-muted">
+              <Image
+                src={project.imageUrl}
+                alt={project.title}
+                fill
+                unoptimized
+                sizes="(min-width: 1024px) 896px, 100vw"
+                className="object-cover"
+                priority
+              />
+            </div>
+            {project.imageCaption && (
+              <figcaption className="mt-2 text-sm text-muted-foreground">{project.imageCaption}</figcaption>
+            )}
+          </figure>
         )}
 
         {/* Description */}
@@ -140,7 +126,7 @@ export default async function ProjectDetailPage({
         )}
 
         {/* Links */}
-        <div className="flex flex-col sm:flex-row gap-4 mt-10">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 mt-10">
           {project.githubUrl && (
             <a
               href={project.githubUrl}
@@ -160,12 +146,22 @@ export default async function ProjectDetailPage({
               Código fuente
             </a>
           )}
+          {project.publicationUrl && (
+            <a
+              href={project.publicationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center px-8 py-4 rounded-lg border-2 border-primary/50 text-primary font-semibold hover:bg-primary/10 hover:border-primary transition-colors focus-ring"
+            >
+              Ver publicación
+            </a>
+          )}
           {project.liveUrl && (
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-all duration-200 glow-hover focus-ring"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors focus-ring"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -193,8 +189,8 @@ export default async function ProjectDetailPage({
         <div className="container-custom mt-20 border-t border-border pt-12">
           <h2 className="text-2xl font-bold mb-8">Otros proyectos</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {otherProjects.map((p, index) => (
-              <ProjectCard key={p.id} project={p} index={index} />
+            {otherProjects.map((p) => (
+              <ProjectCard key={p.id} project={p} />
             ))}
           </div>
         </div>

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s | David Lucano",
   },
   description:
-    "Backend Developer especializado en Node.js, PostgreSQL y arquitecturas escalables. Portfolio de proyectos y experiencia profesional.",
+    "Portfolio de David Lucano, estudiante de Ingeniería de Sistemas en la UNT. Proyectos de desarrollo backend, automatización y agentes de IA.",
   keywords: [
     "Backend Developer",
     "Node.js",
@@ -62,12 +62,6 @@ export default function RootLayout({
           disableTransitionOnChange={false}
         >
           <div className="relative min-h-screen flex flex-col bg-background text-foreground">
-            {/* Fondo con textura sutil */}
-            <div className="fixed inset-0 bg-noise opacity-[0.02] pointer-events-none z-0" />
-            
-            {/* Grid decorativo */}
-            <div className="fixed inset-0 bg-grid opacity-[0.03] pointer-events-none z-0" />
-
             <Header />
             
             <main className="flex-1 relative z-10">

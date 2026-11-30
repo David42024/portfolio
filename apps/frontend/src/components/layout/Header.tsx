@@ -9,15 +9,19 @@ import { MobileMenu } from "./MobileMenu";
 
 const navItems = [
   { href: "/", label: "Inicio" },
+  { href: "/#about", label: "Sobre mí" },
   { href: "/#projects", label: "Proyectos" },
-  { href: "/#skills", label: "Skills" },
-  { href: "/#experience", label: "Experiencia" },
+  { href: "/#experience", label: "Trayectoria" },
   { href: "/#certificates", label: "Certificados" },
+  { href: "/#skills", label: "Tecnologías" },
   { href: "/#contact", label: "Contacto" },
 ];
 
+const desktopNavItems = navItems.filter(({ href }) =>
+  ["/#about", "/#projects", "/#experience", "/#contact"].includes(href)
+);
+
 export function Header() {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const pathname = usePathname();
@@ -29,26 +33,10 @@ export function Header() {
     }
   };
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   // CAMBIO: scroll-spy para resaltar la sección activa del nav en lugar de
   // depender solo de la ruta (que nunca marcaba las secciones por hash).
   useEffect(() => {
-    const sectionIds = [
-      "hero",
-      "projects",
-      "skills",
-      "experience",
-      "certificates",
-      "contact",
-    ];
+    const sectionIds = navItems.map(({ href }) => href === "/" ? "hero" : href.slice(2));
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -67,7 +55,7 @@ export function Header() {
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   // Cerrar menú móvil al cambiar de ruta
   useEffect(() => {
@@ -76,44 +64,26 @@ export function Header() {
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? "py-3 glass shadow-lg"
-            : "py-5 bg-transparent"
-        }`}
-      >
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm">
         <div className="container-custom">
-          <nav className="flex items-center justify-between">
+          <nav aria-label="Navegación principal" className="flex h-16 items-center justify-between gap-3">
             {/* Logo */}
             <Link
               href="/"
               className="group flex items-center gap-2 focus-ring rounded-lg"
               onClick={ handleHomeClick }
             >
-              <div className="relative">
-                <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20 group-hover:border-primary/50 transition-colors">
-                  <span className="font-mono font-semibold text-primary text-lg">
-                    {"</>"}
-                  </span>
-                </div>
-                <div className="absolute -inset-1 bg-primary/20 rounded-lg blur-md opacity-0 group-hover:opacity-100 transition-opacity -z-10" />
-              </div>
-              <div className="hidden sm:block">
-                <span className="font-semibold text-foreground">
-                  David Lucano
-                </span>
-                <span className="text-muted-foreground text-sm block -mt-1">
-                  Backend Developer
-                </span>
-              </div>
+              <span aria-hidden="true" className="brand-mark grid h-7 w-10 place-items-center rounded-md border border-primary/70 font-mono text-sm font-medium text-primary">
+                <span>DL</span>
+              </span>
+              <span className="whitespace-nowrap text-sm font-semibold tracking-tight text-foreground sm:text-base">David Lucano</span>
             </Link>
 
             {/* Desktop Navigation */}
-            <ul className="hidden lg:flex items-center gap-1">
-              {navItems.map((item) => {
-                const itemId = item.href === "/" ? "hero" : item.href.slice(2);
-                const isActive = activeSection === itemId;
+            <ul className="hidden items-center gap-1 lg:flex">
+              {desktopNavItems.map((item) => {
+                const itemId = item.href.slice(2);
+                const isActive = pathname === "/" ? activeSection === itemId : itemId === "projects" && pathname.startsWith("/projects");
                 return (
                   <li key={item.href}>
                     <Link
@@ -124,9 +94,6 @@ export function Header() {
                           ? "text-primary"
                           : "text-muted-foreground hover:text-foreground"
                       }`}
-                      onClick={
-                        item.href === "/" ? handleHomeClick : undefined
-                      }
                     >
                       {item.label}
                       {/* Línea animada: aparece en hover y es persistente en activo */}
@@ -144,9 +111,9 @@ export function Header() {
             </ul>
 
             {/* Actions */}
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-1 sm:gap-2">
               {/* Language Toggle */}
-              <LanguageToggle />
+              <div className="hidden sm:block"><LanguageToggle /></div>
 
               {/* Theme Toggle */}
               <ThemeToggle />
@@ -155,7 +122,7 @@ export function Header() {
               <Link
                 href="/files/resume.pdf"
                 target="_blank"
-                className="hidden md:flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground font-medium text-sm hover:bg-primary/90 transition-colors focus-ring"
+                className="hidden items-center gap-2 rounded-md border border-primary/55 px-3 py-2 text-sm font-medium transition-colors hover:bg-primary/10 focus-ring md:flex"
                 download
               >
                 <svg
@@ -173,14 +140,15 @@ export function Header() {
                   <polyline points="7 10 12 15 17 10" />
                   <line x1="12" x2="12" y1="15" y2="3" />
                 </svg>
-                CV
+                Descargar CV
               </Link>
 
               {/* Mobile Menu Button */}
               <button
                 onClick={() => setIsMobileMenuOpen(true)}
-                className="lg:hidden p-2 rounded-lg hover:bg-muted transition-colors focus-ring"
+                className="rounded-md p-2 transition-colors hover:bg-muted focus-ring lg:hidden"
                 aria-label="Abrir menú"
+                aria-expanded={isMobileMenuOpen}
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"

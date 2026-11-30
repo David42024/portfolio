@@ -54,9 +54,10 @@ const socialLinks = [
 ];
 
 const quickLinks = [
+  { label: "Sobre mí", href: "/#about" },
   { label: "Proyectos", href: "/#projects" },
-  { label: "Skills", href: "/#skills" },
-  { label: "Experiencia", href: "/#experience" },
+  { label: "Tecnologías", href: "/#skills" },
+  { label: "Trayectoria", href: "/#experience" },
   { label: "Certificados", href: "/#certificates" },
   { label: "Contacto", href: "/#contact" },
 ];
@@ -65,32 +66,25 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative border-t border-border bg-card/50">
-      {/* Decorative gradient */}
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-
+    <footer className="border-t border-border bg-background">
       <div className="container-custom py-12 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
           {/* Brand */}
           <div className="lg:col-span-2">
             <Link href="/" className="inline-flex items-center gap-2 group">
-              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20 group-hover:border-primary/50 transition-colors">
-                <span className="font-mono font-semibold text-primary text-lg">
-                  {"</>"}
-                </span>
-              </div>
+              <span aria-hidden="true" className="brand-mark grid h-7 w-10 place-items-center rounded-md border border-primary/70 font-mono text-sm font-medium text-primary">
+                <span>DL</span>
+              </span>
               <div>
                 <span className="font-semibold text-foreground">David Lucano</span>
                 <span className="text-muted-foreground text-sm block">
-                  Backend Developer
+                  Backend y automatización
                 </span>
               </div>
             </Link>
 
             <p className="mt-4 text-muted-foreground max-w-md leading-relaxed">
-              Desarrollador Backend apasionado por crear soluciones escalables y
-              eficientes. Especializado en Node.js, TypeScript y arquitecturas
-              de microservicios.
+              Ingeniería de Sistemas en la UNT. Desarrollo de APIs, aplicaciones web y agentes de IA.
             </p>
 
             {/* Social Links */}
@@ -101,7 +95,7 @@ export function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-lg border border-border text-muted-foreground transition-all duration-200 hover:scale-110 hover:-translate-y-0.5 hover:text-primary hover:border-primary/50 hover:bg-primary/10 hover:shadow-md hover:shadow-primary/10 focus-ring"
+                  className="rounded-md border border-border p-2.5 text-muted-foreground transition-colors hover:border-primary/50 hover:bg-primary/10 hover:text-primary focus-ring"
                   aria-label={social.name}
                 >
                   {social.icon}
@@ -144,10 +138,7 @@ export function Footer() {
               </li>
               <li className="pt-2">
                 <span className="inline-flex items-center gap-2 text-sm">
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-                  </span>
+                  <span aria-hidden="true" className="h-2 w-2 rounded-full bg-primary" />
                   Disponible para proyectos
                 </span>
               </li>

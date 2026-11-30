@@ -39,27 +39,25 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-24 border-t border-border">
+    <section id="contact" className="portfolio-section border-t border-border bg-card/40">
       <div className="container-custom">
-        <div className="max-w-4xl mx-auto">
+        <div>
           {/* Header */}
-          <div className="text-center mb-12">
-            <span className="text-primary font-mono text-sm">Contacto</span>
-            <h2 className="text-3xl sm:text-4xl font-bold mt-2">
-              ¿Tienes un proyecto en mente?
+          <div className="mb-7">
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+              Contacto
             </h2>
-            <p className="text-muted-foreground mt-4 max-w-xl mx-auto">
-              Estoy disponible para proyectos freelance y oportunidades
-              laborales. ¡No dudes en contactarme!
+            <p className="mt-3 max-w-xl text-muted-foreground">
+              Si tienes una oportunidad de prácticas o un proyecto en mente, conversemos.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
+          <div className="grid gap-6 lg:grid-cols-5">
             {/* Contact Info */}
-            <div className="lg:col-span-2 space-y-6">
+            <div className="space-y-4 lg:col-span-2">
               {/* CAMBIO: tarjetas laterales rebajadas (bg y borde más tenues)
                   para que el CTA sólido sea claramente el elemento primario. */}
-              <div className="p-4 rounded-lg border border-border/60 bg-card/60 backdrop-blur-sm">
+              <div className="rounded-xl border border-border bg-card p-5">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                     <svg
@@ -82,7 +80,7 @@ export function ContactSection() {
                     <p className="text-sm text-muted-foreground">Email</p>
                     <a
                       href="mailto:thelucano37@gmail.com"
-                      className="font-medium hover:text-primary transition-colors"
+                      className="break-all font-medium transition-colors hover:text-primary"
                     >
                       thelucano37@gmail.com
                     </a>
@@ -90,7 +88,7 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-lg border border-border/60 bg-card/60 backdrop-blur-sm">
+              <div className="rounded-xl border border-border bg-card p-5">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                     <svg
@@ -116,18 +114,15 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-lg border border-border/60 bg-card/60 backdrop-blur-sm">
+              <div className="rounded-xl border border-border bg-card p-5">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-green-500/10 flex items-center justify-center">
-                    <span className="relative flex h-3 w-3">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
-                    </span>
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                    <span className="h-2.5 w-2.5 rounded-full bg-primary" />
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Estado</p>
-                    <p className="font-medium text-green-500">
-                      Disponible para proyectos
+                    <p className="font-medium text-primary">
+                      Disponible para prácticas preprofesionales
                     </p>
                   </div>
                 </div>
@@ -136,7 +131,7 @@ export function ContactSection() {
 
             {/* Contact Form */}
             <div className="lg:col-span-3">
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-5 rounded-xl border border-border bg-card p-5 sm:p-6">
                 <div>
                   <label
                     htmlFor="name"
@@ -248,7 +243,7 @@ export function ContactSection() {
 
                 {/* Status Messages */}
                 {status === "success" && (
-                  <div className="p-4 rounded-lg bg-green-500/10 border border-green-500/20 text-green-500">
+                  <div role="status" className="rounded-lg border border-primary/25 bg-primary/10 p-4 text-primary">
                     ¡Mensaje enviado correctamente! Te responderé pronto.
                   </div>
                 )}
@@ -262,7 +257,7 @@ export function ContactSection() {
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="w-full px-8 py-4 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/20 transition-all duration-200 glow-hover focus-ring disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-primary disabled:hover:translate-y-0 disabled:hover:shadow-none active:scale-[0.99] flex items-center justify-center gap-2"
+                  className="flex w-full items-center justify-center gap-2 rounded-md bg-primary px-8 py-3.5 font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-ring disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-primary"
                 >
                   {status === "loading" ? (
                     <>

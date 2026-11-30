@@ -2,6 +2,13 @@ import { api, SkillCategory } from "@/services/api";
 import Image from "next/image";
 import { deviconUrl } from "@/helpers/devicon";
 
+const additionalSkills = [
+  { title: "Automatización", names: ["n8n", "Power Apps", "Power Automate"] },
+  { title: "Lenguajes", names: ["JavaScript", "C#", "PHP", "SQL"] },
+  { title: "Datos", names: ["MySQL", "SQL Server", "MongoDB", "Qdrant", "Pinecone (básico)"] },
+  { title: "Herramientas", names: ["GitHub", "Postman", "Streamlit", "Microsoft 365", "Google Workspace", "Canva"] },
+];
+
 async function getSkillsCategories(): Promise<SkillCategory[]> {
   try {
     const response = await api.getSkillsCategories();
@@ -24,7 +31,7 @@ function levelBadge(level: number): { label: string; className: string } {
   if (level >= 40) {
     return {
       label: "Intermedio",
-      className: "text-teal-600 dark:text-teal-300 bg-teal-500/10 border-teal-500/20",
+      className: "text-muted-foreground bg-muted border-border",
     };
   }
   return {
@@ -35,19 +42,18 @@ function levelBadge(level: number): { label: string; className: string } {
 
 export async function SkillsSection() {
   const categories = await getSkillsCategories();
+  const listedSkills = new Set(categories.flatMap(({ skills }) => skills.map(({ name }) => name.toLowerCase())));
+  const extraGroups = additionalSkills
+    .map(({ title, names }) => ({ title, names: names.filter((name) => !listedSkills.has(name.toLowerCase())) }))
+    .filter(({ names }) => names.length > 0);
   return (
-    <section id="skills" className="py-24 border-t border-border bg-card/30">
+    <section id="skills" className="portfolio-section border-t border-border">
       <div className="container-custom">
         {/* Header */}
-        <div className="max-w-2xl mb-12">
-          <span className="text-primary font-mono text-sm">Skills</span>
-          <h2 className="text-3xl sm:text-4xl font-bold mt-2">
-            Tecnologías y Herramientas
+        <div className="mb-7 max-w-2xl">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+            Tecnologías y herramientas
           </h2>
-          <p className="text-muted-foreground mt-4">
-            Las tecnologías con las que trabajo día a día para crear soluciones
-            robustas y escalables.
-          </p>
         </div>
 
         {/* CAMBIO: grid → columnas CSS (masonry) para que las categorías
@@ -62,9 +68,19 @@ export async function SkillsSection() {
               />
             ))}
           </div>
-        ) : (
-          <div className="text-center py-12 text-muted-foreground">
-            <p>No hay skills disponibles.</p>
+        ) : null}
+        {extraGroups.length > 0 && (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {extraGroups.map(({ title, names }) => (
+              <div key={title} className="rounded-xl border border-border bg-card p-5">
+                <h3 className="font-semibold">{title}</h3>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {names.map((name) => (
+                    <li key={name} className="rounded-md bg-muted px-2 py-1 text-sm text-muted-foreground">{name}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         )}
       </div>

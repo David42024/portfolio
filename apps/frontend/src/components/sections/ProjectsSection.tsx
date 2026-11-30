@@ -1,42 +1,27 @@
 import Link from "next/link";
-import { api, Project } from "@/services/api";
+import { getPortfolioProjects } from "@/services/portfolio";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { EmptyState } from "@/components/ui/EmptyState";
 
 
-async function getProjects(): Promise<Project[]> {
-  try {
-    const response = await api.getFeaturedProjects();
-    return response.data;
-  } catch (error) {
-    console.error("Error fetching projects:", error);
-    return [];
-  }
-}
-
 export async function ProjectsSection() {
-  const projects = await getProjects();
+  const projects = await getPortfolioProjects(true);
 
   return (
-    <section id="projects" className="py-24 border-t border-border">
+    <section id="projects" className="portfolio-section">
       <div className="container-custom">
-        {/* Header */}
-        <div className="max-w-2xl mb-8">
-          <span className="text-primary font-mono text-sm">Proyectos</span>
-          <h2 className="text-3xl sm:text-4xl font-bold mt-2">
-            Trabajo Destacado
-          </h2>
-          <p className="text-muted-foreground mt-4">
-            Una selección de proyectos en los que he trabajado, desde APIs
-            robustas hasta aplicaciones full-stack.
-          </p>
+        <div className="mb-7 flex flex-wrap items-baseline justify-between gap-x-5 gap-y-3">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Proyectos destacados</h2>
+          <Link href="/projects" className="rounded-sm text-sm font-medium text-primary hover:underline focus-ring">
+            Ver todos los proyectos <span aria-hidden="true">↗</span>
+          </Link>
         </div>
 
         {/* Projects Grid */}
         {projects.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {projects.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} />
+            {projects.map((project) => (
+              <ProjectCard key={project.id} project={project} />
             ))}
           </div>
         ) : (
@@ -61,29 +46,6 @@ export async function ProjectsSection() {
           />
         )}
 
-        {/* View All Link */}
-        <div className="mt-12 text-center">
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 text-primary hover:underline font-medium"
-          >
-            Ver todos los proyectos
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M5 12h14" />
-              <path d="m12 5 7 7-7 7" />
-            </svg>
-          </Link>
-        </div>
       </div>
     </section>
   );

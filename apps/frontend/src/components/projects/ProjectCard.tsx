@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Project } from "@/services/api";
+import type { PortfolioProject } from "@/services/portfolio";
 import { deviconUrl } from "@/helpers/devicon";
 import { TechOverflowBadge } from "@/components/ui/TechOverflowBadge";
 
@@ -8,54 +8,48 @@ import { TechOverflowBadge } from "@/components/ui/TechOverflowBadge";
 // en /projects y en la ficha de proyecto (muestra el enlace a la ficha).
 export function ProjectCard({
   project,
-  index = 0,
   showDetail = true,
 }: {
-  project: Project;
-  index?: number;
+  project: PortfolioProject;
   showDetail?: boolean;
 }) {
   const imageUrl = project.imageUrl;
 
   return (
     <article
-      className="group relative rounded-xl border border-border bg-card overflow-hidden card-hover animate-fade-in"
-      style={{ animationDelay: `${index * 100}ms` }}
+      className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card card-hover"
     >
       {/* Image */}
-      <div className="aspect-video bg-muted relative overflow-hidden">
+      <div className="relative aspect-video overflow-hidden border-b border-border bg-muted">
         {imageUrl ? (
           <Image
             src={imageUrl}
-            alt={project.title}
+            alt=""
             fill
             unoptimized
             sizes="(min-width: 768px) 50vw, 100vw"
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            className="object-cover"
             loading="lazy"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/10 to-primary/5">
-            <span className="font-mono text-4xl text-primary/30">{"</>"}</span>
+          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/10 to-primary/5">
+            <span aria-hidden="true" className="font-mono text-4xl text-primary/40">{"</>"}</span>
           </div>
         )}
-
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-card/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
       </div>
 
       {/* Content */}
-      <div className="p-6">
-        <h3 className="text-xl font-semibold group-hover:text-primary transition-colors">
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">
           {project.title}
         </h3>
 
         <p className="text-muted-foreground mt-2 line-clamp-2">
-          {project.description}
+          {project.summary ?? project.description}
         </p>
 
         {/* Technologies */}
-        <div className="flex flex-wrap gap-2 mt-4">
+        <div className="mb-5 mt-4 flex flex-wrap gap-2">
           {project.technologies.slice(0, 4).map((tech) => (
             <span
               key={tech.id}
@@ -82,7 +76,7 @@ export function ProjectCard({
         </div>
 
         {/* Links */}
-        <div className="flex items-center gap-3 mt-6 pt-4 border-t border-border">
+        <div className="mt-auto flex flex-wrap items-center gap-3 border-t border-border pt-4">
           {project.githubUrl && (
             <a
               href={project.githubUrl}
@@ -132,7 +126,7 @@ export function ProjectCard({
               href={`/projects/${project.slug}`}
               className="ml-auto inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
             >
-              Ver más
+              Ver proyecto
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="14"
