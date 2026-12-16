@@ -39,7 +39,7 @@ export function HeroSection() {
             <div aria-hidden="true" className="hero-grid absolute -inset-6 md:-inset-12" />
             <div className="relative aspect-[6/5] overflow-hidden rounded-xl border border-primary/35 bg-card shadow-[0_16px_48px_-22px_hsl(var(--primary)/0.45)]">
               <Image
-                src="/portfolio/backend-stack.webp"
+                src="/portfolio/backend-stack.jpeg"
                 alt="Servidor físico iluminado con luz azul"
                 fill
                 priority

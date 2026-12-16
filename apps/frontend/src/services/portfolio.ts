@@ -19,7 +19,7 @@ const projects: PortfolioProject[] = [
     title: "NEXA",
     summary: "Recomendador de ofertas para asesores de Movistar.",
     description: "Finalista de la hackathon AI Telecom Challenge, organizada por la Universidad de Lima e Integratel Perú (Movistar) en agosto de 2026. Desarrollé la interfaz y el motor del MVP para asesores comerciales con los datos, indicadores y reglas de negocio proporcionados. NEXA recomienda la siguiente mejor oferta (NBO), explica cada recomendación con SHAP, genera guiones de venta con IA y permite seguir la gestión hasta la venta.",
-    imageUrl: "/portfolio/nexa.webp",
+    imageUrl: "/portfolio/nexas.png",
     imageCaption: "Portada conceptual del motor de recomendaciones.",
     githubUrl: "https://github.com/David42024/NEXA",
     liveUrl: null,
