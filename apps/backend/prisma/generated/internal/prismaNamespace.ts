@@ -973,6 +973,7 @@ export const ProjectScalarFieldEnum = {
   title: 'title',
   description: 'description',
   imageUrl: 'imageUrl',
+  imageAlt: 'imageAlt',
   githubUrl: 'githubUrl',
   liveUrl: 'liveUrl',
   featured: 'featured',
@@ -1020,6 +1021,7 @@ export const CertificateScalarFieldEnum = {
   issueDate: 'issueDate',
   credentialUrl: 'credentialUrl',
   imageUrl: 'imageUrl',
+  imageAlt: 'imageAlt',
   createdAt: 'createdAt'
 } as const
 

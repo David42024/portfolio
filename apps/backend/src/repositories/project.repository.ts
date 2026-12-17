@@ -76,7 +76,6 @@ export class ProjectRepository extends BaseRepository<ProjectWithTechnologies> {
       description?: string;
       imageUrl?: string;
       imageAlt?: string;
-    imageAlt?: string;
       githubUrl?: string;
       liveUrl?: string;
       featured?: boolean;

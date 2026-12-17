@@ -31,6 +31,7 @@ export type CertificateMinAggregateOutputType = {
   issueDate: Date | null
   credentialUrl: string | null
   imageUrl: string | null
+  imageAlt: string | null
   createdAt: Date | null
 }
 
@@ -41,6 +42,7 @@ export type CertificateMaxAggregateOutputType = {
   issueDate: Date | null
   credentialUrl: string | null
   imageUrl: string | null
+  imageAlt: string | null
   createdAt: Date | null
 }
 
@@ -51,6 +53,7 @@ export type CertificateCountAggregateOutputType = {
   issueDate: number
   credentialUrl: number
   imageUrl: number
+  imageAlt: number
   createdAt: number
   _all: number
 }
@@ -63,6 +66,7 @@ export type CertificateMinAggregateInputType = {
   issueDate?: true
   credentialUrl?: true
   imageUrl?: true
+  imageAlt?: true
   createdAt?: true
 }
 
@@ -73,6 +77,7 @@ export type CertificateMaxAggregateInputType = {
   issueDate?: true
   credentialUrl?: true
   imageUrl?: true
+  imageAlt?: true
   createdAt?: true
 }
 
@@ -83,6 +88,7 @@ export type CertificateCountAggregateInputType = {
   issueDate?: true
   credentialUrl?: true
   imageUrl?: true
+  imageAlt?: true
   createdAt?: true
   _all?: true
 }
@@ -166,6 +172,7 @@ export type CertificateGroupByOutputType = {
   issueDate: Date
   credentialUrl: string | null
   imageUrl: string | null
+  imageAlt: string | null
   createdAt: Date
   _count: CertificateCountAggregateOutputType | null
   _min: CertificateMinAggregateOutputType | null
@@ -197,6 +204,7 @@ export type CertificateWhereInput = {
   issueDate?: Prisma.DateTimeFilter<"Certificate"> | Date | string
   credentialUrl?: Prisma.StringNullableFilter<"Certificate"> | string | null
   imageUrl?: Prisma.StringNullableFilter<"Certificate"> | string | null
+  imageAlt?: Prisma.StringNullableFilter<"Certificate"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Certificate"> | Date | string
   skills?: Prisma.SkillListRelationFilter
 }
@@ -208,6 +216,7 @@ export type CertificateOrderByWithRelationInput = {
   issueDate?: Prisma.SortOrder
   credentialUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageAlt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   skills?: Prisma.SkillOrderByRelationAggregateInput
 }
@@ -222,6 +231,7 @@ export type CertificateWhereUniqueInput = Prisma.AtLeast<{
   issueDate?: Prisma.DateTimeFilter<"Certificate"> | Date | string
   credentialUrl?: Prisma.StringNullableFilter<"Certificate"> | string | null
   imageUrl?: Prisma.StringNullableFilter<"Certificate"> | string | null
+  imageAlt?: Prisma.StringNullableFilter<"Certificate"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Certificate"> | Date | string
   skills?: Prisma.SkillListRelationFilter
 }, "id">
@@ -233,6 +243,7 @@ export type CertificateOrderByWithAggregationInput = {
   issueDate?: Prisma.SortOrder
   credentialUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageAlt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.CertificateCountOrderByAggregateInput
   _max?: Prisma.CertificateMaxOrderByAggregateInput
@@ -249,6 +260,7 @@ export type CertificateScalarWhereWithAggregatesInput = {
   issueDate?: Prisma.DateTimeWithAggregatesFilter<"Certificate"> | Date | string
   credentialUrl?: Prisma.StringNullableWithAggregatesFilter<"Certificate"> | string | null
   imageUrl?: Prisma.StringNullableWithAggregatesFilter<"Certificate"> | string | null
+  imageAlt?: Prisma.StringNullableWithAggregatesFilter<"Certificate"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Certificate"> | Date | string
 }
 
@@ -259,6 +271,7 @@ export type CertificateCreateInput = {
   issueDate: Date | string
   credentialUrl?: string | null
   imageUrl?: string | null
+  imageAlt?: string | null
   createdAt?: Date | string
   skills?: Prisma.SkillCreateNestedManyWithoutCertificatesInput
 }
@@ -270,6 +283,7 @@ export type CertificateUncheckedCreateInput = {
   issueDate: Date | string
   credentialUrl?: string | null
   imageUrl?: string | null
+  imageAlt?: string | null
   createdAt?: Date | string
   skills?: Prisma.SkillUncheckedCreateNestedManyWithoutCertificatesInput
 }
@@ -281,6 +295,7 @@ export type CertificateUpdateInput = {
   issueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   credentialUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   skills?: Prisma.SkillUpdateManyWithoutCertificatesNestedInput
 }
@@ -292,6 +307,7 @@ export type CertificateUncheckedUpdateInput = {
   issueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   credentialUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   skills?: Prisma.SkillUncheckedUpdateManyWithoutCertificatesNestedInput
 }
@@ -303,6 +319,7 @@ export type CertificateCreateManyInput = {
   issueDate: Date | string
   credentialUrl?: string | null
   imageUrl?: string | null
+  imageAlt?: string | null
   createdAt?: Date | string
 }
 
@@ -313,6 +330,7 @@ export type CertificateUpdateManyMutationInput = {
   issueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   credentialUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -323,6 +341,7 @@ export type CertificateUncheckedUpdateManyInput = {
   issueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   credentialUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -343,6 +362,7 @@ export type CertificateCountOrderByAggregateInput = {
   issueDate?: Prisma.SortOrder
   credentialUrl?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
+  imageAlt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -353,6 +373,7 @@ export type CertificateMaxOrderByAggregateInput = {
   issueDate?: Prisma.SortOrder
   credentialUrl?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
+  imageAlt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -363,6 +384,7 @@ export type CertificateMinOrderByAggregateInput = {
   issueDate?: Prisma.SortOrder
   credentialUrl?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
+  imageAlt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -411,6 +433,7 @@ export type CertificateCreateWithoutSkillsInput = {
   issueDate: Date | string
   credentialUrl?: string | null
   imageUrl?: string | null
+  imageAlt?: string | null
   createdAt?: Date | string
 }
 
@@ -421,6 +444,7 @@ export type CertificateUncheckedCreateWithoutSkillsInput = {
   issueDate: Date | string
   credentialUrl?: string | null
   imageUrl?: string | null
+  imageAlt?: string | null
   createdAt?: Date | string
 }
 
@@ -455,6 +479,7 @@ export type CertificateScalarWhereInput = {
   issueDate?: Prisma.DateTimeFilter<"Certificate"> | Date | string
   credentialUrl?: Prisma.StringNullableFilter<"Certificate"> | string | null
   imageUrl?: Prisma.StringNullableFilter<"Certificate"> | string | null
+  imageAlt?: Prisma.StringNullableFilter<"Certificate"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Certificate"> | Date | string
 }
 
@@ -465,6 +490,7 @@ export type CertificateUpdateWithoutSkillsInput = {
   issueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   credentialUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -475,6 +501,7 @@ export type CertificateUncheckedUpdateWithoutSkillsInput = {
   issueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   credentialUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -485,6 +512,7 @@ export type CertificateUncheckedUpdateManyWithoutSkillsInput = {
   issueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   credentialUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -526,6 +554,7 @@ export type CertificateSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   issueDate?: boolean
   credentialUrl?: boolean
   imageUrl?: boolean
+  imageAlt?: boolean
   createdAt?: boolean
   skills?: boolean | Prisma.Certificate$skillsArgs<ExtArgs>
   _count?: boolean | Prisma.CertificateCountOutputTypeDefaultArgs<ExtArgs>
@@ -538,6 +567,7 @@ export type CertificateSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   issueDate?: boolean
   credentialUrl?: boolean
   imageUrl?: boolean
+  imageAlt?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["certificate"]>
 
@@ -548,6 +578,7 @@ export type CertificateSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   issueDate?: boolean
   credentialUrl?: boolean
   imageUrl?: boolean
+  imageAlt?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["certificate"]>
 
@@ -558,10 +589,11 @@ export type CertificateSelectScalar = {
   issueDate?: boolean
   credentialUrl?: boolean
   imageUrl?: boolean
+  imageAlt?: boolean
   createdAt?: boolean
 }
 
-export type CertificateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "issuer" | "issueDate" | "credentialUrl" | "imageUrl" | "createdAt", ExtArgs["result"]["certificate"]>
+export type CertificateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "issuer" | "issueDate" | "credentialUrl" | "imageUrl" | "imageAlt" | "createdAt", ExtArgs["result"]["certificate"]>
 export type CertificateInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   skills?: boolean | Prisma.Certificate$skillsArgs<ExtArgs>
   _count?: boolean | Prisma.CertificateCountOutputTypeDefaultArgs<ExtArgs>
@@ -581,6 +613,7 @@ export type $CertificatePayload<ExtArgs extends runtime.Types.Extensions.Interna
     issueDate: Date
     credentialUrl: string | null
     imageUrl: string | null
+    imageAlt: string | null
     createdAt: Date
   }, ExtArgs["result"]["certificate"]>
   composites: {}
@@ -1012,6 +1045,7 @@ export interface CertificateFieldRefs {
   readonly issueDate: Prisma.FieldRef<"Certificate", 'DateTime'>
   readonly credentialUrl: Prisma.FieldRef<"Certificate", 'String'>
   readonly imageUrl: Prisma.FieldRef<"Certificate", 'String'>
+  readonly imageAlt: Prisma.FieldRef<"Certificate", 'String'>
   readonly createdAt: Prisma.FieldRef<"Certificate", 'DateTime'>
 }
     

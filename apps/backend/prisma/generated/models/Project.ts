@@ -30,6 +30,7 @@ export type ProjectMinAggregateOutputType = {
   title: string | null
   description: string | null
   imageUrl: string | null
+  imageAlt: string | null
   githubUrl: string | null
   liveUrl: string | null
   featured: boolean | null
@@ -43,6 +44,7 @@ export type ProjectMaxAggregateOutputType = {
   title: string | null
   description: string | null
   imageUrl: string | null
+  imageAlt: string | null
   githubUrl: string | null
   liveUrl: string | null
   featured: boolean | null
@@ -56,6 +58,7 @@ export type ProjectCountAggregateOutputType = {
   title: number
   description: number
   imageUrl: number
+  imageAlt: number
   githubUrl: number
   liveUrl: number
   featured: number
@@ -71,6 +74,7 @@ export type ProjectMinAggregateInputType = {
   title?: true
   description?: true
   imageUrl?: true
+  imageAlt?: true
   githubUrl?: true
   liveUrl?: true
   featured?: true
@@ -84,6 +88,7 @@ export type ProjectMaxAggregateInputType = {
   title?: true
   description?: true
   imageUrl?: true
+  imageAlt?: true
   githubUrl?: true
   liveUrl?: true
   featured?: true
@@ -97,6 +102,7 @@ export type ProjectCountAggregateInputType = {
   title?: true
   description?: true
   imageUrl?: true
+  imageAlt?: true
   githubUrl?: true
   liveUrl?: true
   featured?: true
@@ -183,6 +189,7 @@ export type ProjectGroupByOutputType = {
   title: string
   description: string
   imageUrl: string | null
+  imageAlt: string | null
   githubUrl: string | null
   liveUrl: string | null
   featured: boolean
@@ -217,6 +224,7 @@ export type ProjectWhereInput = {
   title?: Prisma.StringFilter<"Project"> | string
   description?: Prisma.StringFilter<"Project"> | string
   imageUrl?: Prisma.StringNullableFilter<"Project"> | string | null
+  imageAlt?: Prisma.StringNullableFilter<"Project"> | string | null
   githubUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   liveUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   featured?: Prisma.BoolFilter<"Project"> | boolean
@@ -231,6 +239,7 @@ export type ProjectOrderByWithRelationInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageAlt?: Prisma.SortOrderInput | Prisma.SortOrder
   githubUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   liveUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   featured?: Prisma.SortOrder
@@ -248,6 +257,7 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   title?: Prisma.StringFilter<"Project"> | string
   description?: Prisma.StringFilter<"Project"> | string
   imageUrl?: Prisma.StringNullableFilter<"Project"> | string | null
+  imageAlt?: Prisma.StringNullableFilter<"Project"> | string | null
   githubUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   liveUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   featured?: Prisma.BoolFilter<"Project"> | boolean
@@ -262,6 +272,7 @@ export type ProjectOrderByWithAggregationInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageAlt?: Prisma.SortOrderInput | Prisma.SortOrder
   githubUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   liveUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   featured?: Prisma.SortOrder
@@ -281,6 +292,7 @@ export type ProjectScalarWhereWithAggregatesInput = {
   title?: Prisma.StringWithAggregatesFilter<"Project"> | string
   description?: Prisma.StringWithAggregatesFilter<"Project"> | string
   imageUrl?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
+  imageAlt?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   githubUrl?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   liveUrl?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   featured?: Prisma.BoolWithAggregatesFilter<"Project"> | boolean
@@ -294,6 +306,7 @@ export type ProjectCreateInput = {
   title: string
   description: string
   imageUrl?: string | null
+  imageAlt?: string | null
   githubUrl?: string | null
   liveUrl?: string | null
   featured?: boolean
@@ -308,6 +321,7 @@ export type ProjectUncheckedCreateInput = {
   title: string
   description: string
   imageUrl?: string | null
+  imageAlt?: string | null
   githubUrl?: string | null
   liveUrl?: string | null
   featured?: boolean
@@ -322,6 +336,7 @@ export type ProjectUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -336,6 +351,7 @@ export type ProjectUncheckedUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -350,6 +366,7 @@ export type ProjectCreateManyInput = {
   title: string
   description: string
   imageUrl?: string | null
+  imageAlt?: string | null
   githubUrl?: string | null
   liveUrl?: string | null
   featured?: boolean
@@ -363,6 +380,7 @@ export type ProjectUpdateManyMutationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -376,6 +394,7 @@ export type ProjectUncheckedUpdateManyInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -389,6 +408,7 @@ export type ProjectCountOrderByAggregateInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
+  imageAlt?: Prisma.SortOrder
   githubUrl?: Prisma.SortOrder
   liveUrl?: Prisma.SortOrder
   featured?: Prisma.SortOrder
@@ -402,6 +422,7 @@ export type ProjectMaxOrderByAggregateInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
+  imageAlt?: Prisma.SortOrder
   githubUrl?: Prisma.SortOrder
   liveUrl?: Prisma.SortOrder
   featured?: Prisma.SortOrder
@@ -415,6 +436,7 @@ export type ProjectMinOrderByAggregateInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
+  imageAlt?: Prisma.SortOrder
   githubUrl?: Prisma.SortOrder
   liveUrl?: Prisma.SortOrder
   featured?: Prisma.SortOrder
@@ -492,6 +514,7 @@ export type ProjectCreateWithoutTechnologiesInput = {
   title: string
   description: string
   imageUrl?: string | null
+  imageAlt?: string | null
   githubUrl?: string | null
   liveUrl?: string | null
   featured?: boolean
@@ -505,6 +528,7 @@ export type ProjectUncheckedCreateWithoutTechnologiesInput = {
   title: string
   description: string
   imageUrl?: string | null
+  imageAlt?: string | null
   githubUrl?: string | null
   liveUrl?: string | null
   featured?: boolean
@@ -542,6 +566,7 @@ export type ProjectScalarWhereInput = {
   title?: Prisma.StringFilter<"Project"> | string
   description?: Prisma.StringFilter<"Project"> | string
   imageUrl?: Prisma.StringNullableFilter<"Project"> | string | null
+  imageAlt?: Prisma.StringNullableFilter<"Project"> | string | null
   githubUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   liveUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   featured?: Prisma.BoolFilter<"Project"> | boolean
@@ -555,6 +580,7 @@ export type ProjectUpdateWithoutTechnologiesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -568,6 +594,7 @@ export type ProjectUncheckedUpdateWithoutTechnologiesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -581,6 +608,7 @@ export type ProjectUncheckedUpdateManyWithoutTechnologiesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -625,6 +653,7 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   title?: boolean
   description?: boolean
   imageUrl?: boolean
+  imageAlt?: boolean
   githubUrl?: boolean
   liveUrl?: boolean
   featured?: boolean
@@ -640,6 +669,7 @@ export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   title?: boolean
   description?: boolean
   imageUrl?: boolean
+  imageAlt?: boolean
   githubUrl?: boolean
   liveUrl?: boolean
   featured?: boolean
@@ -653,6 +683,7 @@ export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   title?: boolean
   description?: boolean
   imageUrl?: boolean
+  imageAlt?: boolean
   githubUrl?: boolean
   liveUrl?: boolean
   featured?: boolean
@@ -666,6 +697,7 @@ export type ProjectSelectScalar = {
   title?: boolean
   description?: boolean
   imageUrl?: boolean
+  imageAlt?: boolean
   githubUrl?: boolean
   liveUrl?: boolean
   featured?: boolean
@@ -673,7 +705,7 @@ export type ProjectSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "title" | "description" | "imageUrl" | "githubUrl" | "liveUrl" | "featured" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "title" | "description" | "imageUrl" | "imageAlt" | "githubUrl" | "liveUrl" | "featured" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
 export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   technologies?: boolean | Prisma.Project$technologiesArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
@@ -692,6 +724,7 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     title: string
     description: string
     imageUrl: string | null
+    imageAlt: string | null
     githubUrl: string | null
     liveUrl: string | null
     featured: boolean
@@ -1126,6 +1159,7 @@ export interface ProjectFieldRefs {
   readonly title: Prisma.FieldRef<"Project", 'String'>
   readonly description: Prisma.FieldRef<"Project", 'String'>
   readonly imageUrl: Prisma.FieldRef<"Project", 'String'>
+  readonly imageAlt: Prisma.FieldRef<"Project", 'String'>
   readonly githubUrl: Prisma.FieldRef<"Project", 'String'>
   readonly liveUrl: Prisma.FieldRef<"Project", 'String'>
   readonly featured: Prisma.FieldRef<"Project", 'Boolean'>
