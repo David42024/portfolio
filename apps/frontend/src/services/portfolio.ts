@@ -14,6 +14,27 @@ export type PortfolioCertificate = Omit<Certificate, "createdAt" | "issueDate"> 
 
 const projects: PortfolioProject[] = [
   {
+    id: "db-la-nueva-estancia",
+    slug: "la-nueva-estancia",
+    title: "Elíseo Inmobiliaria · La Nueva Estancia",
+    summary: "Sitio comercial de La Nueva Estancia en Víctor Larco con visor de lotes y recorridos 360°.",
+    description: "Sitio comercial de La Nueva Estancia que centraliza información para quienes evalúan lotes, departamentos o casas en Víctor Larco. Reúne tipologías, ubicación y medios del proyecto; su visor contempla selección y filtros de lotes por estado y área, aunque el inventario oficial no está publicado en esta configuración. Incluye recorridos panorámicos 360°, enlaces a WhatsApp, formularios de solicitud y un asistente con Groq. Astro genera las páginas y expone endpoints para solicitudes y chat en despliegues con Cloudflare o Node.js.",
+    imageUrl: "/projects/la-nueva-estancia.webp",
+    imageAlt: "Portada de La Nueva Estancia con llamadas a explorar lotes y solicitar visita, sobre la propuesta residencial de Víctor Larco.",
+    githubUrl: "https://github.com/David42024/eliseoinmobiliaria",
+    liveUrl: null,
+    featured: true,
+    technologies: [
+      { id: "db-lne-astro", name: "Astro", icon: "astro", color: "#FF5D01" },
+      { id: "db-lne-ts", name: "TypeScript", icon: "typescript", color: "#3178C6" },
+      { id: "db-lne-node", name: "Node.js", icon: "nodejs", color: "#339933" },
+      { id: "db-lne-cloudflare", name: "Cloudflare Pages / Workers", icon: "cloudflare", color: "#F38020" },
+      { id: "db-lne-three", name: "Three.js", icon: "threejs", color: "#000000" },
+      { id: "db-lne-groq", name: "Groq", icon: null, color: "#F55036" },
+      { id: "db-lne-git", name: "Git", icon: "git", color: "#F05032" },
+    ],
+  },
+  {
     id: "cv-nexa",
     slug: "nexa",
     title: "NEXA",
