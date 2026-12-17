@@ -116,7 +116,9 @@ export interface Project {
   slug: string;
   title: string;
   description: string;
+  /** Ruta local (ej. /projects/mi-proyecto.webp) o URL https legacy */
   imageUrl: string | null;
+  imageAlt: string | null;
   githubUrl: string | null;
   liveUrl: string | null;
   featured: boolean;
@@ -147,6 +149,7 @@ export interface Certificate {
   issueDate: string;
   credentialUrl: string | null;
   imageUrl: string | null;
+  imageAlt: string | null;
   skills: Skill[];
   createdAt: string;
 }

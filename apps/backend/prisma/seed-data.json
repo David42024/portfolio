@@ -1,4 +1,4 @@
-{
+﻿{
   "technologies": [
     { "name": "Next.js", "icon": "nextjs", "color": "#000000" },
     { "name": "React", "icon": "react", "color": "#61DAFB" },
@@ -149,8 +149,9 @@
     {
       "slug": "vineguard-ai",
       "title": "VineGuard AI",
-      "description": "Plataforma de inteligencia artificial para el diagnóstico temprano de enfermedades en hojas de vid mediante visión por computadora. Integra cinco modelos de Machine Learning y Deep Learning, una API desarrollada con FastAPI, un laboratorio de entrenamiento en Streamlit y una aplicación web moderna construida con Next.js.",
-      "imageUrl": "https://res.cloudinary.com/dl4y5pap8/image/upload/portfolio/projects/vineguard-ai.png",
+      "description": "Plataforma de inteligencia artificial para el diagnÃ³stico temprano de enfermedades en hojas de vid mediante visiÃ³n por computadora. Integra cinco modelos de Machine Learning y Deep Learning, una API desarrollada con FastAPI, un laboratorio de entrenamiento en Streamlit y una aplicaciÃ³n web moderna construida con Next.js.",
+      "imageUrl": "/projects/vineguard-ai.webp",
+      "imageAlt": "Captura de la plataforma VineGuard AI mostrando el diagnóstico de enfermedades en hojas de vid",
       "githubUrl": "https://github.com/David42024/VineGuard-AI-Diagnostico-Uvas",
       "liveUrl": "https://vine-guard-ai-diagnostico-uvas.vercel.app",
       "featured": true,
@@ -168,8 +169,9 @@
     {
       "slug": "egresados-unt",
       "title": "Plataforma de Egresados UNT",
-      "description": "Sistema integral para la gestión de egresados de la Universidad Nacional de Trujillo. Incluye bolsa laboral, gestión de empresas, postulaciones, dashboards analíticos, reportes PDF, autenticación JWT y Google OAuth, desarrollado con una arquitectura moderna basada en Next.js y NestJS.",
-      "imageUrl": "https://res.cloudinary.com/dl4y5pap8/image/upload/portfolio/projects/egresados.png",
+      "description": "Sistema integral para la gestiÃ³n de egresados de la Universidad Nacional de Trujillo. Incluye bolsa laboral, gestiÃ³n de empresas, postulaciones, dashboards analÃ­ticos, reportes PDF, autenticaciÃ³n JWT y Google OAuth, desarrollado con una arquitectura moderna basada en Next.js y NestJS.",
+      "imageUrl": "/projects/egresados-unt.webp",
+      "imageAlt": "Captura del portal de seguimiento de egresados de la UNT",
       "githubUrl": "https://github.com/David42024/EgresadosHub",
       "liveUrl": "https://egresados-hub-web.vercel.app",
       "featured": true,
@@ -187,8 +189,9 @@
     {
       "slug": "sihorarios-unt",
       "title": "SIHorarios UNT",
-      "description": "Sistema web para la gestión y generación automática de horarios académicos de la Universidad Nacional de Trujillo. Incorpora un motor híbrido de asignación, gestión de docentes, cursos, aulas, reportes PDF, auditoría y control de usuarios mediante autenticación JWT.",
-      "imageUrl": "https://res.cloudinary.com/dl4y5pap8/image/upload/portfolio/projects/sihorarios.png",
+      "description": "Sistema web para la gestiÃ³n y generaciÃ³n automÃ¡tica de horarios acadÃ©micos de la Universidad Nacional de Trujillo. Incorpora un motor hÃ­brido de asignaciÃ³n, gestiÃ³n de docentes, cursos, aulas, reportes PDF, auditorÃ­a y control de usuarios mediante autenticaciÃ³n JWT.",
+      "imageUrl": "/projects/sihorarios-unt.webp",
+      "imageAlt": "Captura del sistema SIHORARIOS con la gestión de horarios académicos",
       "githubUrl": "https://github.com/tato09salm/horariosUNT",
       "liveUrl": "https://sihorarios.robertoqr.dev",
       "featured": true,
@@ -203,8 +206,9 @@
     {
       "slug": "rosas-eternas-hakuks",
       "title": "Rosas Eternas Hakuks",
-      "description": "Tienda virtual desarrollada con Laravel, Vue e Inertia para la comercialización de arreglos florales. Integra almacenamiento de imágenes en Cloudinary, despliegue en Vercel y persistencia de datos mediante PostgreSQL alojado en Neon.",
-      "imageUrl": "https://res.cloudinary.com/dl4y5pap8/image/upload/portfolio/projects/rosas-eternas.png",
+      "description": "Tienda virtual desarrollada con Laravel, Vue e Inertia para la comercializaciÃ³n de arreglos florales. Integra almacenamiento de imÃ¡genes en Cloudinary, despliegue en Vercel y persistencia de datos mediante PostgreSQL alojado en Neon.",
+      "imageUrl": "/projects/rosas-eternas-hakuks.webp",
+      "imageAlt": "Captura de la tienda virtual Rosas Eternas mostrando el catálogo de arreglos florales",
       "githubUrl": "https://github.com/David42024/rosaseternashakuks",
       "liveUrl": "https://rosaseternashakuks-ldfo-orcin.vercel.app",
       "featured": true,
@@ -222,3 +226,5 @@
   "certificates": [],
   "experiences": []
 }
+
+

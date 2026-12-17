@@ -22,7 +22,8 @@ jobs:
 
     services:
       postgres:
-        image: postgres:16-alpine
+        # Mirror público (ECR) para evitar rate limits de Docker Hub (429)
+        image: public.ecr.aws/docker/library/postgres:16-alpine
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres

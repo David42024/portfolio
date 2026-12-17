@@ -21,7 +21,9 @@ model Project {
   slug         String       @unique
   title        String
   description  String
+  // Ruta local servida desde apps/frontend/public (ej. /projects/mi-proyecto.webp)
   imageUrl     String?
+  imageAlt     String?
   githubUrl    String?
   liveUrl      String?
   featured     Boolean      @default(false)
@@ -68,7 +70,9 @@ model Certificate {
   issuer        String
   issueDate     DateTime
   credentialUrl String?
+  // Ruta local servida desde apps/frontend/public
   imageUrl      String?
+  imageAlt      String?
   skills        Skill[] // Skills que valida este certificado
   createdAt     DateTime @default(now())
 }

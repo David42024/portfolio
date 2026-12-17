@@ -6,6 +6,10 @@ import { TechOverflowBadge } from "@/components/ui/TechOverflowBadge";
 
 // CAMBIO: tarjeta de proyecto extraída para reutilizarla en la home,
 // en /projects y en la ficha de proyecto (muestra el enlace a la ficha).
+function isLocalImage(url: string) {
+  return url.startsWith("/");
+}
+
 export function ProjectCard({
   project,
   showDetail = true,
@@ -24,10 +28,10 @@ export function ProjectCard({
         {imageUrl ? (
           <Image
             src={imageUrl}
-            alt=""
+            alt={project.imageAlt || `Captura del proyecto ${project.title}`}
             fill
-            unoptimized
-            sizes="(min-width: 768px) 50vw, 100vw"
+            unoptimized={!isLocalImage(imageUrl)}
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             className="object-cover"
             loading="lazy"
           />

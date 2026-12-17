@@ -1,4 +1,4 @@
-import { Prisma, Project } from "../../prisma/generated/client";
+﻿import { Prisma, Project } from "../../prisma/generated/client";
 import { BaseRepository } from "./base.repository";
 
 const projectWithTechnologies = {
@@ -49,6 +49,7 @@ export class ProjectRepository extends BaseRepository<ProjectWithTechnologies> {
     title: string;
     description: string;
     imageUrl?: string;
+    imageAlt?: string;
     githubUrl?: string;
     liveUrl?: string;
     featured?: boolean;
@@ -74,6 +75,8 @@ export class ProjectRepository extends BaseRepository<ProjectWithTechnologies> {
       title?: string;
       description?: string;
       imageUrl?: string;
+      imageAlt?: string;
+    imageAlt?: string;
       githubUrl?: string;
       liveUrl?: string;
       featured?: boolean;
@@ -104,3 +107,4 @@ export class ProjectRepository extends BaseRepository<ProjectWithTechnologies> {
     return this.prisma.project.count();
   }
 }
+

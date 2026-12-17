@@ -1,4 +1,4 @@
-import { api, type Certificate, type Project } from "./api";
+﻿import { api, type Certificate, type Project } from "./api";
 
 export type PortfolioProject = Omit<Project, "createdAt" | "updatedAt"> & {
   summary?: string;
@@ -18,8 +18,9 @@ const projects: PortfolioProject[] = [
     slug: "nexa",
     title: "NEXA",
     summary: "Recomendador de ofertas para asesores de Movistar.",
-    description: "Finalista de la hackathon AI Telecom Challenge, organizada por la Universidad de Lima e Integratel Perú (Movistar) en agosto de 2026. Desarrollé la interfaz y el motor del MVP para asesores comerciales con los datos, indicadores y reglas de negocio proporcionados. NEXA recomienda la siguiente mejor oferta (NBO), explica cada recomendación con SHAP, genera guiones de venta con IA y permite seguir la gestión hasta la venta.",
+    description: "Finalista de la hackathon AI Telecom Challenge, organizada por la Universidad de Lima e Integratel PerÃº (Movistar) en agosto de 2026. DesarrollÃ© la interfaz y el motor del MVP para asesores comerciales con los datos, indicadores y reglas de negocio proporcionados. NEXA recomienda la siguiente mejor oferta (NBO), explica cada recomendaciÃ³n con SHAP, genera guiones de venta con IA y permite seguir la gestiÃ³n hasta la venta.",
     imageUrl: "/portfolio/nexas.png",
+    imageAlt: "Portada conceptual del motor de recomendaciones Nexa",
     imageCaption: "Portada conceptual del motor de recomendaciones.",
     githubUrl: "https://github.com/David42024/NEXA",
     liveUrl: null,
@@ -32,8 +33,9 @@ const projects: PortfolioProject[] = [
     slug: "valola",
     title: "Valola",
     summary: "Sistema multiagente para consultas de negocio por WhatsApp.",
-    description: "Sistema que permite consultar inventario, finanzas, proveedores y marketing a través de WhatsApp Business API. Integra agentes de IA con n8n, FastAPI, PostgreSQL, Redis, Qdrant y GPT-4. Presentado en Code & Impact: Demo Day CIS UNI.",
+    description: "Sistema que permite consultar inventario, finanzas, proveedores y marketing a travÃ©s de WhatsApp Business API. Integra agentes de IA con n8n, FastAPI, PostgreSQL, Redis, Qdrant y GPT-4. Presentado en Code & Impact: Demo Day CIS UNI.",
     imageUrl: "/portfolio/valola.webp",
+    imageAlt: "Captura de la demo de Valola",
     imageCaption: "Captura de la demo de Valola.",
     githubUrl: "https://github.com/David42024/valola",
     liveUrl: "https://drive.google.com/drive/folders/1SxtgOKj-_f2KoXXQqlmhgpgKih9kFDHH?usp=sharing",
@@ -51,9 +53,10 @@ const projects: PortfolioProject[] = [
     id: "db-vineguard-ai",
     slug: "vineguard-ai",
     title: "VineGuard AI",
-    summary: "Diagnóstico de enfermedades en hojas de vid con visión por computadora.",
-    description: "Plataforma de inteligencia artificial para el diagnóstico temprano de enfermedades en hojas de vid mediante visión por computadora. Integra cinco modelos de Machine Learning y Deep Learning, una API desarrollada con FastAPI, un laboratorio de entrenamiento en Streamlit y una aplicación web moderna construida con Next.js.",
-    imageUrl: "https://res.cloudinary.com/dl4y5pap8/image/upload/portfolio/projects/vineguard-ai.png",
+    summary: "DiagnÃ³stico de enfermedades en hojas de vid con visiÃ³n por computadora.",
+    description: "Plataforma de inteligencia artificial para el diagnÃ³stico temprano de enfermedades en hojas de vid mediante visiÃ³n por computadora. Integra cinco modelos de Machine Learning y Deep Learning, una API desarrollada con FastAPI, un laboratorio de entrenamiento en Streamlit y una aplicaciÃ³n web moderna construida con Next.js.",
+    imageUrl: "/projects/vineguard-ai.webp",
+    imageAlt: "Captura de la plataforma VineGuard AI mostrando el diagnóstico de enfermedades en hojas de vid",
     githubUrl: "https://github.com/David42024/VineGuard-AI-Diagnostico-Uvas",
     liveUrl: "https://vine-guard-ai-diagnostico-uvas.vercel.app",
     featured: true,
@@ -72,9 +75,10 @@ const projects: PortfolioProject[] = [
     id: "db-egresados-unt",
     slug: "egresados-unt",
     title: "Plataforma de Egresados UNT",
-    summary: "Plataforma integral para bolsa laboral y gestión de egresados.",
-    description: "Sistema integral para la gestión de egresados de la Universidad Nacional de Trujillo. Incluye bolsa laboral, gestión de empresas, postulaciones, dashboards analíticos, reportes PDF, autenticación JWT y Google OAuth, desarrollado con una arquitectura moderna basada en Next.js y NestJS.",
-    imageUrl: "https://res.cloudinary.com/dl4y5pap8/image/upload/portfolio/projects/egresados.png",
+    summary: "Plataforma integral para bolsa laboral y gestiÃ³n de egresados.",
+    description: "Sistema integral para la gestiÃ³n de egresados de la Universidad Nacional de Trujillo. Incluye bolsa laboral, gestiÃ³n de empresas, postulaciones, dashboards analÃ­ticos, reportes PDF, autenticaciÃ³n JWT y Google OAuth, desarrollado con una arquitectura moderna basada en Next.js y NestJS.",
+    imageUrl: "/projects/egresados-unt.webp",
+    imageAlt: "Captura del portal de seguimiento de egresados de la UNT",
     githubUrl: "https://github.com/David42024/EgresadosHub",
     liveUrl: "https://egresados-hub-web.vercel.app",
     featured: true,
@@ -93,9 +97,10 @@ const projects: PortfolioProject[] = [
     id: "db-sihorarios-unt",
     slug: "sihorarios-unt",
     title: "SIHorarios UNT",
-    summary: "Gestión y generación automática de horarios académicos.",
-    description: "Sistema web para la gestión y generación automática de horarios académicos de la Universidad Nacional de Trujillo. Incorpora un motor híbrido de asignación, gestión de docentes, cursos, aulas, reportes PDF, auditoría y control de usuarios mediante autenticación JWT.",
-    imageUrl: "https://res.cloudinary.com/dl4y5pap8/image/upload/portfolio/projects/sihorarios.png",
+    summary: "GestiÃ³n y generaciÃ³n automÃ¡tica de horarios acadÃ©micos.",
+    description: "Sistema web para la gestiÃ³n y generaciÃ³n automÃ¡tica de horarios acadÃ©micos de la Universidad Nacional de Trujillo. Incorpora un motor hÃ­brido de asignaciÃ³n, gestiÃ³n de docentes, cursos, aulas, reportes PDF, auditorÃ­a y control de usuarios mediante autenticaciÃ³n JWT.",
+    imageUrl: "/projects/sihorarios-unt.webp",
+    imageAlt: "Captura del sistema SIHORARIOS con la gestión de horarios académicos",
     githubUrl: "https://github.com/tato09salm/horariosUNT",
     liveUrl: "https://sihorarios.robertoqr.dev",
     featured: true,
@@ -111,9 +116,10 @@ const projects: PortfolioProject[] = [
     id: "db-rosas-eternas-hakuks",
     slug: "rosas-eternas-hakuks",
     title: "Rosas Eternas Hakuks",
-    summary: "Tienda virtual para la comercialización de arreglos florales.",
-    description: "Tienda virtual desarrollada con Laravel, Vue e Inertia para la comercialización de arreglos florales. Integra almacenamiento de imágenes en Cloudinary, despliegue en Vercel y persistencia de datos mediante PostgreSQL alojado en Neon.",
-    imageUrl: "https://res.cloudinary.com/dl4y5pap8/image/upload/portfolio/projects/rosas-eternas.png",
+    summary: "Tienda virtual para la comercializaciÃ³n de arreglos florales.",
+    description: "Tienda virtual desarrollada con Laravel, Vue e Inertia para la comercializaciÃ³n de arreglos florales. Integra almacenamiento de imÃ¡genes en Cloudinary, despliegue en Vercel y persistencia de datos mediante PostgreSQL alojado en Neon.",
+    imageUrl: "/projects/rosas-eternas-hakuks.webp",
+    imageAlt: "Captura de la tienda virtual Rosas Eternas mostrando el catálogo de arreglos florales",
     githubUrl: "https://github.com/David42024/rosaseternashakuks",
     liveUrl: "https://rosaseternashakuks-ldfo-orcin.vercel.app",
     featured: true,
@@ -138,25 +144,28 @@ const certificates: PortfolioCertificate[] = [
     credentialId: "8D42FD98E937EEB3",
     credentialUrl: null,
     imageUrl: null,
+    imageAlt: null,
     skills: [],
   },
   {
     id: "cv-telecom-challenge",
-    title: "Finalista · AI Telecom Challenge",
-    issuer: "Universidad de Lima e Integratel Perú (Movistar)",
+    title: "Finalista Â· AI Telecom Challenge",
+    issuer: "Universidad de Lima e Integratel PerÃº (Movistar)",
     issueDate: "2026-08",
     credentialUrl: "https://v.ulima.pe/3152cb4091255e98.pdf",
     imageUrl: null,
+    imageAlt: null,
     skills: [],
   },
   {
     id: "cv-cis-demo-day",
-    title: "Code & Impact: Demo Day CIS UNI · Participación con Valola",
-    issuer: "IEEE Computational Intelligence Society · Universidad Nacional de Ingeniería",
+    title: "Code & Impact: Demo Day CIS UNI Â· ParticipaciÃ³n con Valola",
+    issuer: "IEEE Computational Intelligence Society Â· Universidad Nacional de IngenierÃ­a",
     issueDate: null,
     credentialUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7514093994323304448/",
-    referenceLabel: "Ver publicación",
+    referenceLabel: "Ver publicaciÃ³n",
     imageUrl: null,
+    imageAlt: null,
     skills: [],
   },
 ];
@@ -197,3 +206,9 @@ export async function getPortfolioCertificates(): Promise<PortfolioCertificate[]
     return certificates;
   }
 }
+
+
+
+
+
+

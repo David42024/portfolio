@@ -1,4 +1,4 @@
-import { readFileSync } from "fs";
+﻿import { readFileSync } from "fs";
 import { resolve } from "path";
 import { prisma } from "../src/config/db";
 
@@ -41,7 +41,7 @@ const data = JSON.parse(
 };
 
 async function main() {
-  console.log("🌱 Iniciando seed...");
+  console.log("ðŸŒ± Iniciando seed...");
 
   await prisma.contact.deleteMany();
   await prisma.certificate.deleteMany();
@@ -51,7 +51,7 @@ async function main() {
   await prisma.project.deleteMany();
   await prisma.technology.deleteMany();
 
-  console.log("🧹 Datos anteriores eliminados");
+  console.log("ðŸ§¹ Datos anteriores eliminados");
 
   // ==================== TECHNOLOGIES ====================
   const technologyRows = await Promise.all(
@@ -60,7 +60,7 @@ async function main() {
     )
   );
   const technologyByName = new Map(technologyRows.map((t) => [t.name, t]));
-  console.log(`✅ ${technologyRows.length} tecnologías creadas`);
+  console.log(`âœ… ${technologyRows.length} tecnologÃ­as creadas`);
 
   // ==================== SKILL CATEGORIES ====================
   const categoryRows = await Promise.all(
@@ -69,14 +69,14 @@ async function main() {
     )
   );
   const categoryByName = new Map(categoryRows.map((c) => [c.name, c]));
-  console.log("✅ Categorías de skills creadas");
+  console.log("âœ… CategorÃ­as de skills creadas");
 
   // ==================== SKILLS ====================
   const skillRows = await Promise.all(
     data.skills.map((s) => {
       const category = categoryByName.get(s.category);
       if (!category) {
-        throw new Error(`Skill "${s.name}" referencia una categoría inexistente: "${s.category}"`);
+        throw new Error(`Skill "${s.name}" referencia una categorÃ­a inexistente: "${s.category}"`);
       }
       return prisma.skill.create({
         data: { name: s.name, level: s.level, icon: s.icon, categoryId: category.id },
@@ -84,7 +84,7 @@ async function main() {
     })
   );
   const skillByName = new Map(skillRows.map((s) => [s.name, s]));
-  console.log(`✅ ${skillRows.length} skills creadas`);
+  console.log(`âœ… ${skillRows.length} skills creadas`);
 
   // ==================== PROJECTS ====================
   const projects = await Promise.all(
@@ -95,6 +95,7 @@ async function main() {
           title: p.title,
           description: p.description,
           imageUrl: p.imageUrl,
+          imageAlt: p.imageAlt ?? null,
           githubUrl: p.githubUrl,
           liveUrl: p.liveUrl,
           featured: p.featured,
@@ -102,7 +103,7 @@ async function main() {
             connect: p.technologies.map((name) => {
               const tech = technologyByName.get(name);
               if (!tech) {
-                throw new Error(`Proyecto "${p.slug}" referencia tecnología inexistente: "${name}"`);
+                throw new Error(`Proyecto "${p.slug}" referencia tecnologÃ­a inexistente: "${name}"`);
               }
               return { id: tech.id };
             }),
@@ -111,7 +112,7 @@ async function main() {
       })
     )
   );
-  console.log(`✅ ${projects.length} proyectos creados`);
+  console.log(`âœ… ${projects.length} proyectos creados`);
 
   // ==================== CERTIFICATES ====================
   const certificates = await Promise.all(
@@ -123,6 +124,7 @@ async function main() {
           issueDate: new Date(c.issueDate),
           credentialUrl: c.credentialUrl,
           imageUrl: c.imageUrl,
+          imageAlt: c.imageAlt ?? null,
           skills: {
             connect: c.skills
               .map((name) => skillByName.get(name)?.id)
@@ -133,7 +135,7 @@ async function main() {
       })
     )
   );
-  console.log(`✅ ${certificates.length} certificados creados`);
+  console.log(`âœ… ${certificates.length} certificados creados`);
 
   // ==================== EXPERIENCE ====================
   const experiences = await Promise.all(
@@ -152,7 +154,7 @@ async function main() {
             connect: e.technologies.map((name) => {
               const tech = technologyByName.get(name);
               if (!tech) {
-                throw new Error(`Experiencia "${e.company}" referencia tecnología inexistente: "${name}"`);
+                throw new Error(`Experiencia "${e.company}" referencia tecnologÃ­a inexistente: "${name}"`);
               }
               return { id: tech.id };
             }),
@@ -161,14 +163,14 @@ async function main() {
       })
     )
   );
-  console.log(`✅ ${experiences.length} experiencias creadas`);
+  console.log(`âœ… ${experiences.length} experiencias creadas`);
 
-  console.log("\n🎉 Seed completado exitosamente!");
+  console.log("\nðŸŽ‰ Seed completado exitosamente!");
 }
 
 main()
   .catch((e) => {
-    console.error("❌ Error en seed:", e);
+    console.error("âŒ Error en seed:", e);
     process.exit(1);
   })
   .finally(async () => {

@@ -82,9 +82,9 @@ function CertificateCard({
         <div className="relative aspect-video rounded-lg overflow-hidden bg-muted mb-4">
           <Image
             src={certificate.imageUrl}
-            alt={certificate.title}
+            alt={certificate.imageAlt || `Certificado: ${certificate.title}`}
             fill
-            unoptimized
+            unoptimized={!certificate.imageUrl.startsWith("/")}
             sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
             className="object-cover group-hover:scale-105 transition-transform duration-500"
             loading="lazy"
